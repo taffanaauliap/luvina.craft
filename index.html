@@ -114,13 +114,13 @@
                 Bosan dengan tampilan tas yang polos dan pasaran? Luvina menghadirkan <strong class="text-luvinaDark">bag charm unik, customizable, dan selalu mengikuti tren</strong> yang siap merepresentasikan identitas unik kepribadianmu!
             </p>
             
-            <!-- CTAs -->
+            <!-- CTAs with TikTok Link -->
             <div class="flex flex-wrap gap-4 pt-2">
                 <a href="#customizer" class="px-6 py-3 bg-luvinaYellow text-luvinaDark font-fredoka font-bold rounded-2xl border-pop shadow-pop hover:bg-white hover:shadow-lg transition-all shadow-pop-hover flex items-center gap-2">
                     <i class="fa-solid fa-wand-magic-sparkles"></i> Mulai Desain Sendiri
                 </a>
-                <a href="https://www.tiktok.com/@luvina.craft?_r=1&_t=ZS-96qnVrXu2bP" target="_blank" class="px-6 py-3 bg-white text-luvinaDark font-fredoka font-bold rounded-2xl border-pop hover:bg-gray-50 transition-all flex items-center gap-2">
-                    <i class="fa-brands fa-tiktok text-luvinaPink"></i> Kepoin TikTok Kami
+                <a href="https://www.tiktok.com/@luvina.craft?_r=1&_t=ZS-96qnVrXu2bP" target="_blank" class="px-6 py-3 bg-white text-luvinaDark font-fredoka font-bold rounded-2xl border-pop hover:bg-gray-50 transition-all flex items-center gap-2 shadow-pop-hover">
+                    <i class="fa-brands fa-tiktok text-black"></i> Kepoin TikTok Kami
                 </a>
             </div>
 
@@ -341,7 +341,7 @@
         </div>
     </section>
 
-    <!-- MANFAAT FUNGSIONAL & SOSIAL (image_efe3e0.png) -->
+    <!-- MANFAAT FUNGSIONAL & SOSIAL -->
     <section id="manfaat" class="bg-luvinaBlue/10 border-t-4 border-b-2 border-luvinaDark py-16">
         <div class="max-w-6xl mx-auto px-4">
             <div class="text-center max-w-2xl mx-auto mb-12">
@@ -397,7 +397,7 @@
                     <span>Order via Shopee</span>
                 </a>
                 <!-- TikTok Shop Link -->
-                <a href="https://tiktok.com" target="_blank" class="px-6 py-4 bg-black text-white font-fredoka font-bold rounded-2xl border-pop shadow-pop shadow-pop-hover flex flex-col items-center justify-center gap-1">
+                <a href="https://www.tiktok.com/@luvina.craft?_r=1&_t=ZS-96qnVrXu2bP" target="_blank" class="px-6 py-4 bg-black text-white font-fredoka font-bold rounded-2xl border-pop shadow-pop shadow-pop-hover flex flex-col items-center justify-center gap-1">
                     <i class="fa-brands fa-tiktok text-2xl"></i>
                     <span>TikTok Shop</span>
                 </a>
@@ -431,11 +431,23 @@
 
             <!-- Social Media -->
             <div class="flex gap-4">
-                <a href="#" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-lg transition"><i class="fa-brands fa-tiktok"></i></a>
-                <a href="#" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-lg transition"><i class="fa-solid fa-envelope"></i></a>
+                <a href="https://www.tiktok.com/@luvina.craft?_r=1&_t=ZS-96qnVrXu2bP" target="_blank" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-lg transition"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="mailto:contact@luvinacraft.com" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-lg transition"><i class="fa-solid fa-envelope"></i></a>
             </div>
         </div>
     </footer>
+
+    <!-- CUTE CUSTOM ALERT MODAL -->
+    <div id="custom-alert" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white border-pop shadow-pop rounded-3xl p-6 max-w-sm w-11/12 text-center space-y-4 transform scale-95 transition-transform duration-300" id="custom-alert-box">
+            <div class="text-5xl" id="custom-alert-icon">🧸</div>
+            <h4 class="font-fredoka text-xl font-bold text-luvinaDark" id="custom-alert-title">Wah, Penuh!</h4>
+            <p class="text-sm font-semibold text-gray-600" id="custom-alert-message">Pesan peringatan di sini.</p>
+            <button onclick="closeAlert()" class="w-full py-2 bg-luvinaPink text-white font-fredoka font-bold rounded-xl border-pop shadow-pop hover:bg-white hover:text-luvinaPink transition shadow-pop-hover">
+                Oke, Mengerti!
+            </button>
+        </div>
+    </div>
 
     <!-- INTERACTIVE JAVASCRIPT FOR SIMULATOR -->
     <script>
@@ -449,6 +461,35 @@
             'Gold': 12000,
             'Acrylic': 8000
         };
+
+        // Custom Modal Alert Function
+        function showAlert(message, icon = '🧸', title = 'Pemberitahuan') {
+            const modal = document.getElementById('custom-alert');
+            const alertBox = document.getElementById('custom-alert-box');
+            
+            document.getElementById('custom-alert-icon').innerText = icon;
+            document.getElementById('custom-alert-title').innerText = title;
+            document.getElementById('custom-alert-message').innerText = message;
+            
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                alertBox.classList.remove('scale-95');
+                alertBox.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeAlert() {
+            const modal = document.getElementById('custom-alert');
+            const alertBox = document.getElementById('custom-alert-box');
+            
+            modal.classList.add('opacity-0');
+            alertBox.classList.remove('scale-100');
+            alertBox.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
 
         // Render the chain onto preview
         function renderChain() {
@@ -480,7 +521,7 @@
         // Add charm
         function addCharm(name, icon, price) {
             if (currentChain.length >= 5) {
-                alert("Wah, gantungan tas kamu sudah penuh! Maksimal 5 ornamen saja ya biar muat.");
+                showAlert("Wah, gantungan tas kamu sudah penuh! Maksimal 5 ornamen saja ya biar muat.", "🎀", "Sudah Penuh!");
                 return;
             }
             currentChain.push({ id: name, icon: icon, price: price });
@@ -492,11 +533,11 @@
             const input = document.getElementById('initial-input');
             const letter = input.value.toUpperCase().trim();
             if (!letter) {
-                alert("Ketik 1 huruf dulu ya!");
+                showAlert("Ketik 1 huruf dulu ya!", "✍️", "Huruf Kosong");
                 return;
             }
             if (currentChain.length >= 5) {
-                alert("Wah, gantungan tas kamu sudah penuh! Maksimal 5 ornamen saja ya.");
+                showAlert("Wah, gantungan tas kamu sudah penuh! Maksimal 5 ornamen saja ya.", "🎀", "Sudah Penuh!");
                 return;
             }
             currentChain.push({ id: 'Letter-' + letter, icon: letter, price: 2000 });
